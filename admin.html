@@ -7,6 +7,7 @@ const $=s=>document.querySelector(s),v=$('#v'),esc=s=>String(s??'').replace(/[&<
 let pw='',db,tab='flights';
 async function api(body){const r=await fetch('/api/data',{method:body?'POST':'GET',headers:{'x-admin':encodeURIComponent(pw),'content-type':'application/json'},body:body&&JSON.stringify(body)});const j=await r.json();if(!r.ok)throw new Error(j.error);return j}
 async function send(op,type,item){try{await api({op,type,item});db=await api();show()}catch(e){alert(e.message)}}
+function login(msg=''){v.innerHTML=`<form class="c" id="f"><label>كلمة السر<input type="password" id="p" required></label><p>${esc(msg)}</p><button class="go">دخول</button></form>`;
 $('#f').onsubmit=async e=>{e.preventDefault();pw=$('#p').value;try{db=await api();show()}catch(x){login(x.message)}}}
 const F={airlines:[['name','اسم الشركة'],['logo','الشعار','file']],
 flights:[['airline','شركة الطيران','air'],['from','من','city'],['to','إلى','city'],['date','التاريخ','date'],['dep','وقت الإقلاع','time'],['arr','وقت الوصول','time'],['priceE','سعر السياحية (د.ع)','number'],['seatsE','مقاعد السياحية المتبقية','number'],['priceB','سعر رجال الأعمال','number'],['seatsB','مقاعد رجال الأعمال المتبقية','number'],['bag','وزن الحقائب'],['hand','الوزن اليدوي'],['refund','سياسة الاسترجاع','area'],['info','معلومات الرحلة','area']]};
