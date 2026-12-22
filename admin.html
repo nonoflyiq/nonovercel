@@ -12,17 +12,29 @@ import { getAnalytics } from "firebase/analytics";
 
 // Your web app's Firebase configuration
 // For Firebase JS SDK v7.20.0 and later, measurementId is optional
-const firebaseConfig = {
-  apiKey: "AIzaSyAmreNF4W6eMP0z88mUzYPGszB6X-aykGc",
-  authDomain: "nonofly-e9ca8.firebaseapp.com",
-  projectId: "nonofly-e9ca8",
-  storageBucket: "nonofly-e9ca8.firebasestorage.app",
-  messagingSenderId: "935008664876",
-  appId: "1:935008664876:web:1a85d8eccc2a3da34ec089",
-  measurementId: "G-Z2RGMKM2E7"
-};
+const firebaseConfig = {<script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
 
-// Initialize Firebase
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyAmreNF4W6eMP0z88mUzYPGszB6X-aykGc",
+    authDomain: "nonofly-e9ca8.firebaseapp.com",
+    projectId: "nonofly-e9ca8",
+    storageBucket: "nonofly-e9ca8.firebasestorage.app",
+    messagingSenderId: "935008664876",
+    appId: "1:935008664876:web:1a85d8eccc2a3da34ec089",
+    measurementId: "G-Z2RGMKM2E7"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+</script>
 const app = initializeApp(firebaseConfig);
 const analytics = getAnalytics(app);
 let pw='',db,tab='flights';
