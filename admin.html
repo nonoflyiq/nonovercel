@@ -4,6 +4,27 @@
 <script>
 const C={BGW:'بغداد',NJF:'النجف',BSR:'البصرة',EBL:'أربيل',IKA:'طهران',MHD:'مشهد',SYZ:'شيراز',IFN:'أصفهان'};
 const $=s=>document.querySelector(s),v=$('#v'),esc=s=>String(s??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+  // Import the functions you need from the SDKs you need
+import { initializeApp } from "firebase/app";
+import { getAnalytics } from "firebase/analytics";
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
+
+// Your web app's Firebase configuration
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyAmreNF4W6eMP0z88mUzYPGszB6X-aykGc",
+  authDomain: "nonofly-e9ca8.firebaseapp.com",
+  projectId: "nonofly-e9ca8",
+  storageBucket: "nonofly-e9ca8.firebasestorage.app",
+  messagingSenderId: "935008664876",
+  appId: "1:935008664876:web:1a85d8eccc2a3da34ec089",
+  measurementId: "G-Z2RGMKM2E7"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);
 let pw='',db,tab='flights';
 async function api(body){const r=await fetch('/api/data',{method:body?'POST':'GET',headers:{'x-admin':encodeURIComponent(pw),'content-type':'application/json'},body:body&&JSON.stringify(body)});const j=await r.json().catch(()=>{throw new Error('السيرفر ما يرد: افتح اللوحة من رابط Vercel مو من الملف')});if(!r.ok)throw new Error(j.error);return j}
 async function send(op,type,item){try{await api({op,type,item});db=await api();show()}catch(e){alert(e.message)}}
@@ -34,3 +55,4 @@ if(tab=='flights'){if((C[d.from]&&['BGW','NJF','BSR','EBL'].includes(d.from))==[
 send('save',tab,d)}}
 login();
 </script></html>
+
